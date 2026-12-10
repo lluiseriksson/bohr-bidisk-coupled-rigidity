@@ -46,11 +46,11 @@ Harald Bohr's classical 1914 theorem establishes that the Bohr radius of the uni
 
 We break this ceiling by exploiting \emph{coupled Schur--Blaschke rigidity}: along every radial slice $t \mapsto (t, tw)$, the Schur iterate forces the degree-$2$, degree-$3$, and degree-$4$ Carath\'eodory polynomials $u_2, u_3, u_4$ to lock rigidly onto a rational inner curve whenever $\ellone{u_2}$ approaches $\sqrt{2}$. Combining exact Carath\'eodory reduction, the elementary 4-line bound $S_k \le \sqrt{k}$ together with $S_3 = 5/3$ (requiring \emph{none} of the higher-degree Sidon certificates $S_5, S_6, S_7$), exact Gaussian-rational interpolation of the combined degree-$\le 4$ polynomial $Q_4 = 2 h_0 h_2 + h_3$ on the Pythagorean 5-node set $W_5^{\Q[i]} = \{1, \frac{7 \pm 24i}{25}, \frac{-4 \pm 3i}{5}\}$, square-root-free Weierstrass polar coordinates, and first-order affine arithmetic with conjugate-pair defect cancellation, we prove three main results:
 \begin{enumerate}
-  \item \textbf{Theorem~\ref{thm:lower} (New World-Record Lower Bound):} $K_2 > \frac{3021}{10000} = 0.302100$, improving the standing bound $0.301665$ by $+0.000435$ (closing $37.5\%$ of the remaining gap $[0.301665, 0.30282528]$) using only $S_2 = \sqrt{2}$, $S_3 = 5/3$, $S_4 \le 2$, and the elementary bound $S_k \le \sqrt{k}$ ($k \ge 5$).
-  \item \textbf{Theorem~\ref{thm:upper} (Bidegree-$(1,1)$ Rational Inner Extremizer and Pure-Kernel Upper Bounds):} The explicit family $h_\lambda(z_1, z_2) = \frac{\frac{z_1+z_2}{2} - \lambda z_1 z_2}{1 - \lambda \frac{z_1+z_2}{2}}$ ($|\lambda| = 1$) satisfies $\|h_\lambda\|_{H^\infty(\D^2)} = 1$ via a 1-line algebraic identity and an explicit $U(3)$ Agler realization; Gaussian-rational Pythagorean phases $(20,99,101)$ and $(245,1188,1213)$ yield $K_2 < \frac{3028255}{10^7}$ and $K_2 < \frac{302825285}{10^9}$, reducing total two-sided uncertainty on $K_2$ to $< 7.26 \times 10^{-4}$.
-  \item \textbf{Theorem~\ref{thm:boundary} (Exact Boundary Rigidity on $a + b = 1$):} Every bidisk Carath\'eodory function with $\ellone{u_1} = a + b = 1$ admits a closed-form fractional Schur representation whose coefficients $g_k(w)$ satisfy $\deg g_k \le k$ and $|g_k(w)| \le 1 - |\lambda|^2$; on the symmetric edge $a = b = 1/2$, coupling through degree $5$ with elementary Parseval--Cauchy--Schwarz remainder bounds yields $K_2|_{\partial,\, a=b=1/2} > \frac{3025}{10000} = 0.302500$ certified by 75 exact-integer 2D boxes.
+  \item \textbf{Theorem~\ref{thm:lower} (New World-Record Lower Bound):} $K_2 > \frac{3021}{10000} = 0.302100$, improving the standing bound $0.301665$ by $+0.000435$ and closing $37.5\%$ of the remaining gap $[0.301665, 0.30282528]$ (narrowing total two-sided uncertainty to $< 7.26 \times 10^{-4}$ via this lower-bound advance), using only $S_2 = \sqrt{2}$, the Lean-formalized value $S_3 = 5/3$~\cite{Yu2026}, $S_4 \le 2$, and the elementary 4-line bound $S_k \le \sqrt{k}$ ($k \ge 5$).
+  \item \textbf{Theorem~\ref{thm:upper} (Bidegree-$(1,1)$ Rational Inner Extremizer and Pure-Kernel Upper-Bound Certification):} The explicit family $h_\lambda(z_1, z_2) = \frac{\frac{z_1+z_2}{2} - \lambda z_1 z_2}{1 - \lambda \frac{z_1+z_2}{2}}$ ($|\lambda| = 1$) satisfies $\|h_\lambda\|_{H^\infty(\D^2)} = 1$ via a 1-line algebraic identity and an explicit $U(3)$ Agler realization; Gaussian-rational Pythagorean phases $(20,99,101)$ and $(245,1188,1213)$ yield pure-kernel Lean~4.36.0 certified bounds $K_2 < \frac{3028255}{10^7}$ and $K_2 < \frac{302825285}{10^9}$, independently re-certifying Patel's rational-inner plateau ($0.302825279492$~\cite{Patel2026}) to 8 decimal places.
+  \item \textbf{Theorem~\ref{thm:boundary} (Exact Boundary Rigidity on $a + b = 1$):} Every bidisk Carath\'eodory function with $\ellone{u_1} = a + b = 1$ admits a closed-form fractional Schur representation whose coefficients $g_k(w)$ satisfy $\deg g_k \le k$ and $|g_k(w)| \le 1 - |\lambda|^2$; restricted to the symmetric edge $a = b = 1/2$, coupling through degree $5$ with elementary Parseval--Cauchy--Schwarz remainder bounds yields $K_2|_{\partial,\, a=b=1/2} > \frac{3025}{10000} = 0.302500$ certified by 75 exact-integer 2D boxes.
 \end{enumerate}
-Every computational step is verified across a triad of independent artifacts: a zero-float, zero-\texttt{libm} pure \texttt{\_\_int128} fixed-point C verifier ($B = 2^{44}$), an AST-audited zero-float exact-rational Python suite, and a standalone \texttt{Init}-only Lean~4.36.0 formalization (15/15 theorems, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
+The 1,285,413-leaf Region~C binary tree of Theorem~\ref{thm:lower} is verified by an independent zero-float, zero-\texttt{libm} pure \texttt{\_\_int128} fixed-point C verifier ($B = 2^{44}$, whose complete per-box enclosure rules are specified explicitly in Section~\ref{sec:aa-spec}) and cross-checked for exact dyadic partition and SHA-256 integrity by an AST-audited zero-float Python suite; all universal symbolic identities, the Vandermonde inverse and $LDL^H$ spectral norm bound, the analytic Region~A and~B closures, both Pythagorean bounds of Theorem~\ref{thm:upper}, and all 75 boxes of Theorem~\ref{thm:boundary} are additionally verified inside the pure kernel of standalone \texttt{Init}-only Lean~4.36.0 (15/15 theorems, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -65,8 +65,8 @@ Bohr~\cite{Bohr1914} proved in 1914 (with the sharp constant due to Riesz, Schur
 \centering
 \caption{Chronological progression of rigorous two-sided bounds on the bidisk Bohr radius $K_2$.}
 \label{tab:history}
-\small
-\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Reference & Lower Bound on $K_2$ & Upper Bound on $K_2$ & Remaining Gap \\
@@ -77,7 +77,7 @@ Griego~\cite{Griego} & --- & $0.3174541$ & --- \\
 Knese (2025)~\cite{Knese2025} & $0.3006$ & --- & $0.01685$ \\
 Patel (2026)~\cite{Patel2026} & $0.30158758$ & $0.302825279492$ & $0.001238$ \\
 Tomar (2026)~\cite{Tomar2026} & $0.301665$ & --- & $0.001160$ \\
-\textbf{This paper (2026)} & $\mathbf{3021/10000 = 0.302100}$ & $\mathbf{302825285/10^9}$ & $\mathbf{0.0007253}$ \\
+\textbf{This paper (2026)} & $\mathbf{0.302100}$ ($3021/10^4$) & $0.302825285$ (Lean cert.) & $\mathbf{0.0007253}$ (vs.\ Patel) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -101,11 +101,11 @@ collapses toward zero, rigidly pinning $h_2 \approx -\overline{h_0} h_1^2 / m$ a
 \subsection{Main Theorems}
 
 \begin{theorem}[New World-Record Lower Bound]\label{thm:lower}
-The bidisk Bohr radius satisfies
+Assuming the exact degree-$3$ trigonometric Sidon constant $S_3 = 5/3$~\cite{Yu2026} (formally verified in Lean~4 with Mathlib), the bidisk Bohr radius satisfies
 \[
   K_2 > \frac{3021}{10000} = 0.302100.
 \]
-The proof requires only $S_2 = \sqrt{2}$, $S_3 = 5/3$~\cite{Yu2026}, $S_4 \le 2$, and the elementary 4-line bound $S_k \le \sqrt{k}$ ($k \ge 5$) of Lemma~\ref{lem:sqrtk}---avoiding all computer-assisted higher-degree Sidon certificates---and is independently verified by a zero-float, zero-\texttt{libm} pure \texttt{\_\_int128} fixed-point checker over 1,285,413 dyadic leaves together with AST-audited exact-rational Python and standalone Lean~4.36.0 checks.
+No higher-degree Sidon constant estimates ($S_k$ for $k \ge 5$) or prior degree-coupling inequalities are required: all degrees $k \neq 3$ use solely the elementary 4-line bound $S_k \le \sqrt{k}$ of Lemma~\ref{lem:sqrtk}. The Region~A and~B closures, Vandermonde inverse, and spectral-norm certificate are verified in standalone Lean~4.36.0, while the 1,285,413-leaf Region~C split tree is verified by a zero-float, zero-\texttt{libm} pure \texttt{\_\_int128} fixed-point C checker ($B = 2^{44}$, Section~\ref{sec:aa-spec}) and cross-checked in exact-rational Python.
 \end{theorem}
 
 \begin{theorem}[Bidegree-$(1,1)$ Rational Inner Family and Pure-Kernel Upper Bounds]\label{thm:upper}
@@ -211,8 +211,8 @@ Identity (ii) follows from $\sum_{k=1}^\infty u_k(w) t^k = \frac{t h_w(t)}{1 - t
 \]
 \end{proof}
 
-\begin{remark}
-Crucially, $\deg Q_4 = \deg(2 h_0 h_2 + h_3) \le 4$. Interpolating $Q_4$ \emph{directly} on a single 5-node grid $W_5^{\Q[i]}$ ensures that the remainder $E_{u_4}(w)$ vanishes identically at the leading-order terms at all four non-trivial interpolation nodes, leaving zero cross-grid residual.
+\begin{remark}\label{rem:Q4}
+Because $\deg Q_4 = \deg(2 h_0 h_2 + h_3) \le 4$, interpolating $Q_4$ \emph{directly} on the single 5-node grid $W_5^{\Q[i]}$ ensures that the degree-$\le 4$ remainder polynomial $E_{u_4}(w) := Q_4(w) - \mathcal{I}_{W_5^{\Q[i]}}(q_4^*)(w)$ evaluates at each nontrivial node $w_m$ ($m = 1, 2, 3, 4$) to the exact radial-slice Schur remainder $2(h_0(w_m) m(w_m) - \bar{h}_0(w_m) h_1(w_m)) s_1(w_m) + m(w_m) s_2(w_m)$ of~\eqref{eq:Q4-schur} (bounded in modulus by $(2K(w_m) + 1) D(w_m)$). By contrast, forming $2 h_0 \mathcal{I}_{W_4}(h_2^*) + \mathcal{I}_{W_5^{\Q[i]}}(h_3^*)$ would introduce an extraneous cross-grid discrepancy $2 h_0(w_m)(h_2^*(w_m) - \mathcal{I}_{W_4}(h_2^*)(w_m))$ at $w_m \in W_5^{\Q[i]} \setminus W_4$.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:upper}: Bidegree-\texorpdfstring{$(1,1)$}{(1,1)} Rational Inner Extremizer}
@@ -407,9 +407,53 @@ Because $D(w) = \operatorname{def}(w)/m(w)$ where $\operatorname{def}(w) = m(w)^
 \]
 Using $x^2 + y^2 \le (x + y)^2$ for $x, y \ge 0$, each conjugate pair $(i, -i)$, $(w_1, w_4)$, and $(w_2, w_3)$ can be bounded either individually or via its exact cross-term-free pair sum $\operatorname{def}(w) + \operatorname{def}(\bar{w})$. Finally, replacing $\sqrt{U}$ by the exact 1-line AM--GM upper bound $\sqrt{U} \le \frac{U}{2 S_0} + \frac{S_0}{2}$ (valid for any positive scalar $S_0 > 0$; Lean theorem \texttt{am\_gm\_sqrt\_core}) keeps both $\ellone{E_{h_2}}$ and $\ellone{E_{u_4}}$ as first-order affine forms whose negative $\rho$-slopes cancel the positive $\rho$-slopes of $\ellone{u_2}, \ellone{u_3^{\mathrm{main}}}, \ellone{u_4^{\mathrm{main}}}$ inside every dyadic box.
 
+\subsection{Exact Fixed-Point First-Order Affine Arithmetic Specification (\texorpdfstring{$B = 2^{44}$}{B=2\^{}44})}\label{sec:aa-spec}
+
+To make the Region~C certification completely auditable from the manuscript alone, we specify every fixed-point affine-arithmetic primitive and per-box enclosure rule implemented in \texttt{src/verify\_tree\_exact\_int.c}. Fix the scaling constant $B := 2^{44} = 17592186044416$ and $H := B/2 = 2^{43} = 8796093022208$. For integers $a, b$ with $b > 0$, define exact nearest-integer division $\operatorname{near}(a, b) := \operatorname{sgn}(a)\lfloor (|a| + \lfloor b/2\rfloor)/b \rfloor$, exact ceiling division $\lceil a / b \rceil$, and exact integer square roots $\operatorname{isqrt}_\downarrow(n) := \lfloor \sqrt{n} \rfloor$ and $\operatorname{isqrt}_\uparrow(n) := \lceil \sqrt{n} \rceil$ for $n \ge 0$; for a scaled nonnegative integer $x$, define $\operatorname{fpsqrt}_\downarrow(x) := \operatorname{isqrt}_\downarrow(x B)$ and $\operatorname{fpsqrt}_\uparrow(x) := \operatorname{isqrt}_\uparrow(x B)$, which enclose $\sqrt{x/B}$ as $[\operatorname{fpsqrt}_\downarrow(x), \operatorname{fpsqrt}_\uparrow(x)] / B$.
+
+An \emph{8-variable first-order affine form} is a 10-tuple $\hat{x} = (c; g_0, \dots, g_7; r) \in \Z^{10}$ with $r \ge 0$, representing the set of real values
+\[
+  \gamma(\hat{x}) := \left\{\, \frac{1}{B}\left(c + \sum_{k=0}^{7} g_k \xi_k + \delta\right) : \xi \in [-1, 1]^8,\; |\delta| \le r \,\right\}.
+\]
+Its total radius is $R(\hat{x}) := \sum_{k=0}^7 |g_k| + r$, so $\gamma(\hat{x}) \subseteq [\operatorname{lo}(\hat{x}), \operatorname{hi}(\hat{x})]/B$ where $\operatorname{lo}(\hat{x}) := c - R(\hat{x})$ and $\operatorname{hi}(\hat{x}) := c + R(\hat{x})$. Every dyadic coordinate interval $[L_k, U_k]/B$ with $L_k + U_k$ even is represented exactly by $(c = (L_k+U_k)/2;\, g_k = (U_k-L_k)/2,\, g_{j\neq k}=0;\, r=0)$.
+
+\paragraph{Primitive Operations and Directed Rounding Soundness.}
+Let $\hat{a} = (c_a; g_a; r_a)$ and $\hat{b} = (c_b; g_b; r_b)$ with radii $R_a = R(\hat{a})$, $R_b = R(\hat{b})$. Whenever a quotient $q' = \operatorname{near}(N, D)$ is formed, the truncation error $|N/D - q'|$ is bounded by $1$ if $q' D \neq N$ and $0$ if $q' D = N$; we denote by $e_{\mathrm{round}}$ the sum of these indicator bits over the center and eight generators.
+\begin{enumerate}
+  \item \textbf{Addition / Subtraction / Negation:} $\hat{a} \pm \hat{b} = (c_a \pm c_b;\, g_a \pm g_b;\, r_a + r_b)$ (exact, zero rounding error).
+  \item \textbf{Exact Rational Scaling ($\hat{a} \cdot p / q$, $q > 0$):} $c' = \operatorname{near}(c_a p, q)$, $g'_k = \operatorname{near}(g_{a,k} p, q)$, and $r' = \lceil r_a |p| / q \rceil + e_{\mathrm{round}}$.
+  \item \textbf{Multiplication ($\hat{a} \cdot \hat{b}$):} Writing $a = B^{-1}(c_a + \Delta_a)$ and $b = B^{-1}(c_b + \Delta_b)$ with $|\Delta_a| \le R_a$, $|\Delta_b| \le R_b$, we have $B a b = B^{-1}(c_a c_b + \sum_k (c_a g_{b,k} + c_b g_{a,k})\xi_k + c_a \delta_b + c_b \delta_a + \Delta_a \Delta_b)$. Setting $c' = \operatorname{near}(c_a c_b, B)$, $g'_k = \operatorname{near}(c_a g_{b,k} + c_b g_{a,k}, B)$, and $r' = \lceil(|c_a| r_b + |c_b| r_a + R_a R_b)/B\rceil + e_{\mathrm{round}}$ is sound.
+  \item \textbf{Squaring ($\hat{a}^2$):} Since $\Delta_a^2 \in [0, R_a^2]$, shifting the center by $h := \lceil R_a^2/(2B) \rceil$ halves the quadratic radius: $c' = \operatorname{near}(c_a^2, B) + h$, $g'_k = \operatorname{near}(2 c_a g_{a,k}, B)$, and $r' = \lceil 2 |c_a| r_a / B \rceil + h + e_{\mathrm{round}}$.
+  \item \textbf{Reciprocal ($1/\hat{a}$ for $a_{\mathrm{lo}} := \operatorname{lo}(\hat{a}) > 0$):} Using the exact identity $\frac{1}{c + \Delta} = \frac{1}{c} - \frac{\Delta}{c^2} + \frac{\Delta^2}{c^2(c + \Delta)}$, compute integer brackets $ic_{\mathrm{lo}} = \lfloor B^2/c_a \rfloor$, $ic_{\mathrm{hi}} = \lceil B^2/c_a \rceil$, $ic = \lfloor(ic_{\mathrm{lo}}+ic_{\mathrm{hi}})/2\rfloor$, $\delta_{ic} = \max(ic_{\mathrm{hi}}-ic, ic-ic_{\mathrm{lo}})$, and $ic2_{\mathrm{lo}} = \lfloor ic_{\mathrm{lo}}^2/B \rfloor$, $ic2_{\mathrm{hi}} = \lceil ic_{\mathrm{hi}}^2/B \rceil$, $ic2 = \lfloor(ic2_{\mathrm{lo}}+ic2_{\mathrm{hi}})/2\rfloor$, $\delta_{ic2} = \max(ic2_{\mathrm{hi}}-ic2, ic2-ic2_{\mathrm{lo}})$. Then $c' = ic$, $g'_k = \operatorname{near}(-g_{a,k} \cdot ic2, B)$, and
+  \[
+    r' = \left\lceil \frac{r_a \cdot ic2_{\mathrm{hi}}}{B} \right\rceil + \left\lceil \frac{R_a \cdot \delta_{ic2}}{B} \right\rceil + \left\lceil \frac{\lceil R_a^2 / B \rceil \cdot ic2_{\mathrm{hi}}}{a_{\mathrm{lo}}} \right\rceil + \delta_{ic} + e_{\mathrm{round}}.
+  \]
+  If $a_{\mathrm{lo}} \le 0$, the operation aborts and the leaf is marked \texttt{FAIL}.
+  \item \textbf{Square Root ($\sqrt{\hat{a}}$ for $a_{\mathrm{lo}} > 0$):} Since $|(\sqrt{t})''| = \frac{1}{4 t^{3/2}} \le \frac{1}{4(a_{\mathrm{lo}}/B)^{3/2}}$ on $\gamma(\hat{a})$, Taylor's theorem gives $|\sqrt{c + \Delta} - \sqrt{c} - \frac{\Delta}{2\sqrt{c}}| \le \frac{\Delta^2}{8 (a_{\mathrm{lo}}/B)^{3/2}}$. Set $sc_{\mathrm{lo}} = \operatorname{fpsqrt}_\downarrow(c_a)$, $sc_{\mathrm{hi}} = \operatorname{fpsqrt}_\uparrow(c_a)$, $s_{\mathrm{lo}} = \operatorname{fpsqrt}_\downarrow(a_{\mathrm{lo}})$, and bracket $\frac{1}{2\sqrt{c_a/B}}$ via $\operatorname{inv2}_{\mathrm{lo}} = \lfloor B^2/(2 sc_{\mathrm{hi}})\rfloor$, $\operatorname{inv2}_{\mathrm{hi}} = \lceil B^2/(2 sc_{\mathrm{lo}})\rceil$, midpoint $\operatorname{inv2}$, half-width $\delta_{\operatorname{inv2}}$. Then $c' = sc_{\mathrm{lo}}$, $g'_k = \operatorname{near}(g_{a,k}\cdot\operatorname{inv2}, B)$, and
+  \[
+    r' = \left\lceil \frac{r_a \cdot \operatorname{inv2}_{\mathrm{hi}}}{B} \right\rceil + \left\lceil \frac{R_a \cdot \delta_{\operatorname{inv2}}}{B} \right\rceil + \left\lceil \frac{\lceil R_a^2/B\rceil B}{\lfloor 8 a_{\mathrm{lo}} s_{\mathrm{lo}} / B \rfloor} \right\rceil + (sc_{\mathrm{hi}} - sc_{\mathrm{lo}}) + e_{\mathrm{round}}.
+  \]
+  \item \textbf{Affine Complex Modulus Upper Bound ($|\hat{x} + i\hat{y}|$):} Let $(x_0, y_0) = (c_x, c_y)$ and $(r_x, r_y) = (R(\hat{x}), R(\hat{y}))$. Compute $r_0 = \operatorname{fpsqrt}_\uparrow(\lceil(x_0^2+y_0^2)/B\rceil)$ and $r_{xy} = \operatorname{fpsqrt}_\uparrow(\lceil(r_x^2+r_y^2)/B\rceil)$. If $r_0 \le r_{xy}$ or $r_0 < B/2^{18}$, return the constant affine upper bound $\operatorname{fpsqrt}_\uparrow(\lceil((|x_0|+r_x)^2 + (|y_0|+r_y)^2)/B\rceil)$. Otherwise, by AM--GM (Lean theorem \texttt{complex\_abs\_am\_gm\_core}), for any $(dx, dy)$ with $|dx| \le r_x$, $|dy| \le r_y$,
+  \[
+    \sqrt{(x_0 + dx)^2 + (y_0 + dy)^2} \le \frac{x_0^2 + y_0^2 + r_0^2 + r_x^2 + r_y^2}{2 r_0} + \frac{x_0 dx + y_0 dy}{r_0}.
+  \]
+  Hence setting $c' = \lceil(x_0^2 + y_0^2 + r_0^2 + r_x^2 + r_y^2)/(2 r_0)\rceil$, $g'_k = \operatorname{near}(x_0 g_{x,k} + y_0 g_{y,k}, r_0)$, and $r' = \lceil(|x_0| r_{x,\mathrm{rem}} + |y_0| r_{y,\mathrm{rem}})/r_0\rceil + e_{\mathrm{round}}$ yields a sound affine upper bound preserving first-order correlations across variables.
+\end{enumerate}
+
+\paragraph{Per-Box Evaluation Pipeline and Overflow Safety.}
+On each leaf box $\mathcal{I} \subseteq \mathcal{B}$, the verifier constructs affine variables $\hat{t}, \hat{\eta}, \hat{\rho}, \hat{u}, \hat{e}_\parallel, \hat{e}_\perp, \hat{\nu}_\parallel, \hat{\nu}_\perp$ and executes five deterministic stages:
+\begin{enumerate}
+  \item \emph{Feasibility Pruning:} Reject as infeasible if $\operatorname{lo}(\hat{e}_\parallel^2 + \hat{e}_\perp^2) > B$, $\operatorname{hi}(\hat{b}) < 0$, $\operatorname{hi}(\hat{a}\hat{b}) < 0$, any of the five $t^4$-cancelled inequalities~\eqref{eq:feas-avg}--\eqref{eq:feas-pm} has $\operatorname{lo} > 0$, or any node defect $\operatorname{def}(w) = m(w)^2 - |h_1(w)|^2$ (or conjugate-pair sum $\operatorname{def}(w) + \operatorname{def}(\bar{w})$) at $W_4 \setminus \{1\}$ or $W_5^{\Q[i]} \setminus \{1\}$ has $\operatorname{hi} < 0$.
+  \item \emph{Tier 1A \& Tier 1B Early Exit:} Check the phase-free parallelogram bound on $\ellone{u_2}$ and then the affine bound $\hat{n}_2 = \sum_{j=0}^2 |\hat{u}_{2,j}|_{\mathrm{ub}}$ combined with $(S_3, S_4, \operatorname{TAIL}_5)$.
+  \item \emph{Degree-3 Enclosure ($\hat{n}_3$):} Compute $\operatorname{inv}(\hat{m}(i))$ and $\operatorname{inv}(\hat{m}(-1))$, form $\hat{h}_2^{\mathrm{main}}$ via the exact 4-point inverse DFT on $W_4$, enclose $\hat{D}(w) = \operatorname{def}(w)\cdot\operatorname{inv}(\hat{m}(w))$ and $\hat{U}_2 = \min_{\operatorname{hi}}(\hat{U}_{2,\mathrm{ind}}, \hat{U}_{2,\mathrm{pair}})$, apply AM--GM with scalar $S_{2,0} = \operatorname{fpsqrt}_\uparrow(\max(B/2^{26}, (\max(0, c_{U_2}) + \max(0, \operatorname{hi}(\hat{U}_2)))/2))$ to obtain $\widehat{\mathrm{err}}_{h_2} = \hat{U}_2 \cdot B/(2 S_{2,0}) + \lceil S_{2,0}/2 \rceil$, and sum $\hat{n}_3 = \sum_{j=0}^3 |\hat{u}_{3,j}^{\mathrm{main}}|_{\mathrm{ub}} + \widehat{\mathrm{err}}_{h_2}$.
+  \item \emph{Degree-4 Enclosure ($\hat{n}_4$):} At each $w_m \in W_5^{\Q[i]} \setminus \{1\}$, compute $\operatorname{inv}(\hat{m}(w_m))$ and $\hat{q}_4^*(w_m) = (2 - 2\operatorname{inv}(\hat{m}(w_m)))\hat{h}_1(w_m)^2 + \overline{\hat{h}_0(w_m)}^2 \hat{h}_1(w_m)^3 \operatorname{inv}(\hat{m}(w_m))^2$; reconstruct $\hat{q}_4^{\mathrm{main}} = L \hat{q}_4^*$ using exact integer scaling by $77760 L$; compute the scalar upper bound $K_1(w_m) = \operatorname{fpsqrt}_\uparrow(\max(0, \operatorname{hi}(|\hat{h}_0(w_m) - \overline{\hat{h}_0(w_m)}\hat{h}_1(w_m)\operatorname{inv}(\hat{m}(w_m))|^2)))$ and $\varphi_m = 2 K_1(w_m) + B$; form $\hat{U}_4$ choosing the tighter of individual vs.\ conjugate-pair bounds on $(w_1, w_4)$ and $(w_2, w_3)$; linearize via AM--GM with scalar $S_{4,0}$ and scale by $1031/1000$ to obtain $\widehat{\mathrm{err}}_{u_4}$; and set $\hat{n}_4 = \sum_{j=0}^4 |\hat{u}_{4,j}^{\mathrm{main}}|_{\mathrm{ub}} + \widehat{\mathrm{err}}_{u_4}$.
+  \item \emph{Combined Closure:} Scale $\hat{s}, \hat{n}_2, \hat{n}_3, \hat{n}_4$ by exact rational factors $r^k = (3021/10000)^k$ ($k = 1, 2, 3, 4$) and take the minimum of $\operatorname{hi}(\hat{r}_1 + \hat{t}_2 + \hat{t}_3 + \hat{t}_4) + \lceil\operatorname{TAIL}_5 \cdot B\rceil$ over all $2^3 = 8$ choices $\hat{t}_k \in \{r^k \hat{n}_k,\, \lceil r^k S_k B \rceil\}$ ($k = 2, 3, 4$). A leaf certifies if and only if this integer is strictly less than $H = 2^{43}$.
+\end{enumerate}
+Since $B = 2^{44}$ and every box variable and intermediate quantity has magnitude $< 2^9$, products of two scaled values are bounded by $2^{106} \ll 2^{127} - 1$, guaranteeing overflow-free signed 128-bit arithmetic throughout.
+
 \subsection{Zero-Float Exact \texorpdfstring{\texttt{\_\_int128}}{int128} Tree Verification}
 
-Pre-seeding $u \in [-1, 1]$ into $16$ dyadic subintervals of width $1/8$, recursive strong-branching bisection produces a compact preorder binary split tree \texttt{certs/bohr\_k2\_cert\_3021.bin} ($1,285,397$ dyadic splits, $1,094,018$ certified leaves, $191,395$ infeasible leaves, maximum depth $38$, zero unresolved leaves). Our independent zero-float C verifier \texttt{src/verify\_tree\_exact\_int.c}---compiled with \texttt{gcc -O3 -Wall -Wextra -Werror} without \texttt{-lm}, \texttt{math.h}, \texttt{float}, or \texttt{double}---tracks every affine arithmetic operation in signed 128-bit integer fixed point ($B = 2^{44}$) with rigorous directed rounding of every shift, multiplication, reciprocal, and integer square root, confirming \texttt{FAILURES=0} across all $1,285,413$ leaves with maximum certified upper bound $8796075428343 / 2^{44} < 1/2$ (strict margin $17,593,865$ ulps). This completes the proof of Theorem~\ref{thm:lower}. \qed
+Pre-seeding $u \in [-1, 1]$ into $16$ dyadic subintervals of width $1/8$, recursive strong-branching bisection produces the compact preorder binary split tree \texttt{certs/bohr\_k2\_cert\_3021.bin} ($1,285,397$ dyadic splits, $1,094,018$ certified leaves, $191,395$ infeasible leaves, maximum depth $38$, zero unresolved leaves). Compiling \texttt{src/verify\_tree\_exact\_int.c} with \texttt{gcc -O3 -Wall -Wextra -Werror} without \texttt{-lm}, \texttt{math.h}, \texttt{float}, or \texttt{double} and running it on \texttt{certs/bohr\_k2\_cert\_3021.bin} confirms \texttt{FAILURES=0} across all $1,285,413$ leaves with maximum certified upper bound $8796075428343 / 2^{44} < 1/2$ (strict margin $17,593,865$ ulps). This completes the proof of Theorem~\ref{thm:lower}. \qed
 
 \section{Independent Verification Triad and Open Problems}
 
@@ -419,17 +463,17 @@ Table~\ref{tab:triad} summarizes the three independent verification layers.
 
 \begin{table}[ht]
 \centering
-\caption{Independent zero-float verification triad for Theorems~\ref{thm:lower}--\ref{thm:boundary}.}
+\caption{Verification layers and exact scope for Theorems~\ref{thm:lower}--\ref{thm:boundary}.}
 \label{tab:triad}
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Layer & Tooling / Constraints & Scope Verified & Outcome \\
+Layer & Constraints & Exact Scope Verified & Outcome \\
 \midrule
-C Exact-Int & \texttt{gcc -O3 -Werror}, no \texttt{-lm}/\texttt{double} & 1,285,413 leaves, Thm.~\ref{thm:lower} ($B=2^{44}$) & \texttt{FAILURES=0} \\
-Python AST & No floats/\texttt{/}, \texttt{int}/\texttt{Fraction} only & Thms.~\ref{thm:lower}--\ref{thm:boundary} + SHA-256 & 6/6 \texttt{pytest} PASS \\
-Lean~4.36.0 & \texttt{Init}-only, \texttt{-DwarningAsError} & 15 thms (symbolic + Thms.~\ref{thm:lower}--\ref{thm:boundary}) & 0 \texttt{sorryAx}/\texttt{ofReduceBool} \\
+C Exact-Int & \texttt{gcc -O3 -Werror}, no \texttt{-lm}/\texttt{double} & Region~C tree (1,285,413 leaves, $B=2^{44}$) & \texttt{FAILURES=0} \\
+Python AST & No floats/\texttt{/}, \texttt{int}/\texttt{Fraction} only & Thms.~\ref{thm:lower}--\ref{thm:boundary} + tree partition/SHA-256 & 6/6 \texttt{pytest} PASS \\
+Lean~4.36.0 & \texttt{Init}-only, \texttt{-DwarningAsError} & Symbolic + Reg.\ A/B + $W_5$/$LDL^H$ + Thms.~\ref{thm:upper},\ref{thm:boundary} & 15/15, 0 \texttt{sorryAx} \\
 \bottomrule
 \end{tabular}
 \end{table}
