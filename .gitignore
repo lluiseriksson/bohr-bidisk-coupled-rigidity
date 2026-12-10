@@ -1,0 +1,16 @@
+# Generated binaries & raw uncompressed tree (committed as .bin.gz)
+certs/bohr_k2_cert_3021.bin
+src/verify_tree_exact_int
+src/bohr_k2_gen_tree
+src/bohr_k2_polar_aa1
+
+# Python & LaTeX build artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.toc

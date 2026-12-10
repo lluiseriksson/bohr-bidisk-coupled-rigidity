@@ -1,0 +1,37 @@
+name: Verify Bohr Bidisk Coupled Rigidity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-c-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Compile zero-float __int128 C verifier (zero libm)
+        run: gcc -O3 -Wall -Wextra -Werror src/verify_tree_exact_int.c -o src/verify_tree_exact_int
+      - name: Run full AST-audited zero-float verification suite
+        run: pytest -v
+
+  verify-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Verify standalone Init-only Lean 4.36.0 proofs (-DwarningAsError=true)
+        run: |
+          lean -DwarningAsError=true lean/BohrBidiskRigidity.lean | tee lean_audit.log
+          if grep -E "sorryAx|Lean\.ofReduceBool" lean_audit.log; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
